@@ -11,6 +11,18 @@
         <div class="pokedex">
             <h1 class="title">POKÉDEX</h1>
             
+            <!-- BUSCADOR -->
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="🔍 Buscar Pokémon por nombre..."
+                    autocomplete="off"
+                >
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            
             <div class="pokemon-card">
                 <img id="pokemonImage" src="" alt="Pokémon" class="pokemon-image">
                 
@@ -20,6 +32,46 @@
                     <div class="pokemon-details">
                         <p><strong>Número:</strong> <span id="pokemonId">#001</span></p>
                         <p><strong>Tipo:</strong> <span id="pokemonType">-</span></p>
+                    </div>
+                    
+                    <!-- CARACTERÍSTICAS CON BARRAS DINÁMICAS -->
+                    <div class="pokemon-stats">
+                        <div class="stat-row">
+                            <label class="stat-label">⚡ Fuerza (Attack)</label>
+                            <div class="stat-bar">
+                                <div id="attackBar" class="stat-fill attack-color"></div>
+                            </div>
+                            <span id="attackValue" class="stat-value">0</span>
+                        </div>
+                        
+                        <div class="stat-row">
+                            <label class="stat-label">🛡️ Defensa (Defense)</label>
+                            <div class="stat-bar">
+                                <div id="defenseBar" class="stat-fill defense-color"></div>
+                            </div>
+                            <span id="defenseValue" class="stat-value">0</span>
+                        </div>
+                        
+                        <div class="stat-row">
+                            <label class="stat-label">⚙️ Velocidad (Speed)</label>
+                            <div class="stat-bar">
+                                <div id="speedBar" class="stat-fill speed-color"></div>
+                            </div>
+                            <span id="speedValue" class="stat-value">0</span>
+                        </div>
+                        
+                        <div class="stat-row">
+                            <label class="stat-label">❤️ HP (Vida)</label>
+                            <div class="stat-bar">
+                                <div id="hpBar" class="stat-fill hp-color"></div>
+                            </div>
+                            <span id="hpValue" class="stat-value">0</span>
+                        </div>
+                        
+                        <div class="stat-row">
+                            <label class="stat-label">🎯 Habilidades</label>
+                            <div id="abilities" class="abilities-container"></div>
+                        </div>
                     </div>
                 </div>
             </div>
