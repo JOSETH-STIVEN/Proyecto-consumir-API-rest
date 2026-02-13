@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex - Información de Pokémon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="pokedex">
+            <h1 class="title">POKÉDEX</h1>
+            
+            <div class="pokemon-card">
+                <img id="pokemonImage" src="" alt="Pokémon" class="pokemon-image">
+                
+                <div class="pokemon-info">
+                    <h2 id="pokemonName" class="pokemon-name">Cargando...</h2>
+                    
+                    <div class="pokemon-details">
+                        <p><strong>Número:</strong> <span id="pokemonId">#001</span></p>
+                        <p><strong>Tipo:</strong> <span id="pokemonType">-</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button id="prevBtn" class="btn btn-prev">← Anterior</button>
+                <button id="randomBtn" class="btn btn-random">🎲 Aleatorio</button>
+                <button id="nextBtn" class="btn btn-next">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

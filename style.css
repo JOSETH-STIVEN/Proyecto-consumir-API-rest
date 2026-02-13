@@ -1,0 +1,316 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ANIMACIONES PERSONALIZADAS */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(238, 49, 36, 0.7); }
+    50% { box-shadow: 0 0 0 10px rgba(238, 49, 36, 0); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotateY(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+/* ESTILOS GENERALES */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #FFD700, #EE3124, #0051BA, #FFD700);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.pokedex {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3), 
+                0 0 30px rgba(238, 49, 36, 0.2);
+    text-align: center;
+    animation: slideInDown 0.6s ease-out;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.title {
+    color: #EE3124;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 2px;
+    animation: slideInDown 0.8s ease-out;
+    font-weight: 900;
+}
+
+.pokemon-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F9F9F9 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border: 3px solid #FFD700;
+    animation: rotateIn 0.6s ease-out;
+    perspective: 1000px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de brillo en la tarjeta */
+.pokemon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 3s infinite;
+}
+
+/* IMAGEN DEL POKÉMON - ANIMACIÓN DE ROTACIÓN AL PASAR EL CURSOR */
+.pokemon-image {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s ease-out;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* Efecto de rotación 3D al pasar el cursor sobre la imagen */
+.pokemon-image:hover {
+    animation: rotatePokemon 0.6s ease-in-out;
+    filter: drop-shadow(0 8px 16px rgba(238, 49, 36, 0.4));
+}
+
+@keyframes rotatePokemon {
+    0% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.1); }
+    100% { transform: rotateY(360deg) scale(1); }
+}
+
+.pokemon-info {
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.pokemon-name {
+    color: #0051BA;
+    font-size: 2em;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    animation: fadeIn 0.8s ease-out;
+    font-weight: 700;
+}
+
+.pokemon-details {
+    background: linear-gradient(135deg, #FFD700 0%, #EE3124 50%, #0051BA 100%);
+    background-size: 200% 200%;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(238, 49, 36, 0.3);
+    animation: slideInDown 0.7s ease-out 0.1s backwards;
+}
+
+.pokemon-details p {
+    margin: 8px 0;
+    font-size: 1.1em;
+}
+
+.pokemon-details span {
+    font-weight: bold;
+    text-transform: capitalize;
+    display: inline-block;
+    padding: 3px 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    margin-left: 5px;
+}
+
+.button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: slideInDown 1s ease-out 0.2s backwards;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    color: white;
+    min-width: 150px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de brillo en los botones */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* BOTÓN ANTERIOR */
+.btn-prev {
+    background: linear-gradient(135deg, #EE3124, #FF6B5B);
+}
+
+.btn-prev:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(238, 49, 36, 0.5);
+}
+
+.btn-prev:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* BOTÓN SIGUIENTE */
+.btn-next {
+    background: linear-gradient(135deg, #0051BA, #0078D7);
+}
+
+.btn-next:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 81, 186, 0.5);
+}
+
+.btn-next:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* BOTÓN ALEATORIO */
+.btn-random {
+    background: linear-gradient(135deg, #FFD700, #FFC700);
+    color: #333;
+    font-weight: 900;
+}
+
+.btn-random:hover {
+    transform: translateY(-3px) scale(1.05) rotate(5deg);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+}
+
+.btn-random:active {
+    transform: translateY(-1px) scale(1.02) rotate(2deg);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:not(:disabled) {
+    animation: pulse 2s infinite;
+}
+
+@media (max-width: 600px) {
+    .pokedex {
+        padding: 20px 15px;
+    }
+    
+    .title {
+        font-size: 2em;
+    }
+    
+    .pokemon-image {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .pokemon-name {
+        font-size: 1.5em;
+    }
+    
+    .btn {
+        min-width: 120px;
+        padding: 10px 20px;
+        font-size: 0.95em;
+    }
+}
+
+/* EFECTOS GENERALES Y DE TRANSICIÓN */
+p {
+    transition: all 0.3s ease;
+}
+
+/* Efecto de carga */
+@keyframes loadingPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+img[src=""] {
+    animation: loadingPulse 1.5s infinite;
+}
